@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using NuclearOption.Networking;
 using UnityEngine;
 
 namespace NOBlackBox
@@ -70,7 +71,7 @@ namespace NOBlackBox
             if (aircraft.Player != null)
             {
                 //props.Add("Pilot", aircraft.Player.PlayerName);
-                props["CallSign"] = $"{aircraft.definition.code} ({aircraft.Player.GetPlayerName()}) {tacviewId:X}";
+                props["CallSign"] = $"{aircraft.definition.code} ({GetPlayerCallsign()}) {tacviewId:X}";
                 if (Configuration.RecordSteamID.Value == true)
                 {
                     props.Add("Registration", aircraft.Player.SteamID.ToString());
@@ -255,6 +256,13 @@ namespace NOBlackBox
                     lastThrust = avgThrust;
                 }
             }
+        }
+        
+        private string GetPlayerCallsign()
+        {
+            PlayerName playerName = aircraft.Player.GetPlayerName();
+            string name = playerName.SanitizedName; // Steam's sanitized username
+            return string.IsNullOrEmpty(name) ? "Player" : name;
         }
     }
 }
